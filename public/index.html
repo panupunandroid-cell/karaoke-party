@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12"><title>Karaoke Party</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar"><a class="brand" href="/"><span class="brand-icon">♫</span><span>KARAOKE<span class="accent">PARTY</span></span></a><span class="live"><i></i> REAL-TIME</span></header>
+  <main id="home" class="home-view">
+    <section class="hero">
+      <div class="eyebrow">YOUR MUSIC. YOUR PARTY.</div>
+      <h1>คืนนี้ใครอยากร้อง<br><span class="gradient">เพลงอะไร?</span></h1>
+      <p>สร้างห้องคาราโอเกะ แล้วให้เพื่อนสแกน QR Code<br>ส่งเพลงเข้าคิวจากมือถือได้ทันที</p>
+      <div class="create-card"><label for="roomName">ชื่อห้องของคุณ</label><input id="roomName" maxlength="50" placeholder="เช่น ปาร์ตี้ปีใหม่ 2027"><button id="createBtn" class="primary">＋ เปิดห้องคาราโอเกะ</button></div>
+      <div class="feature-row"><span>✦ ไม่ต้องสมัครสมาชิก</span><span>✦ แชร์คิวแบบ Real-time</span><span>✦ ใช้ YouTube</span></div>
+    </section>
+  </main>
+  <main id="joinView" class="join-view hidden">
+    <section class="join-card">
+      <div class="eyebrow">JOIN THE PARTY</div><h1 id="joinRoomName">Karaoke Party</h1><p>ใส่ชื่อเล่นเพื่อจองเพลงในห้องนี้</p>
+      <input id="nickname" maxlength="24" placeholder="ชื่อเล่นของคุณ">
+      <button id="joinBtn" class="primary">เข้าร่วมห้อง →</button>
+      <p id="joinError" class="error"></p>
+    </section>
+  </main>
+  <main id="roomView" class="room-view hidden">
+    <div class="room-heading"><div><div class="eyebrow">NOW SINGING</div><h1 id="roomTitle">Karaoke Party</h1><span id="roomCode" class="room-code"></span></div><div class="room-actions"><button id="copyLink" class="secondary">คัดลอกลิงก์</button><button id="manageBtn" class="secondary hidden">⚙ จัดการห้อง</button></div></div>
+    <div class="room-grid">
+      <section class="player-panel">
+        <div class="player-frame"><div id="playerPlaceholder" class="player-placeholder"><div class="music-note">♫</div><h2>พร้อมแล้วหรือยัง?</h2><p>กดเริ่มเล่นเพื่อเปิดเพลงแรก</p><button id="startBtn" class="primary">▶ เริ่มเล่นเพลง</button></div><div id="player"></div></div>
+        <div class="now-meta"><div><div class="eyebrow">กำลังเล่น</div><h2 id="nowTitle">รอเพลงแรกจากเพื่อน ๆ</h2><p id="nowUser">—</p></div><button id="nextBtn" class="secondary hidden">ข้ามเพลง ⏭</button></div>
+      </section>
+      <aside class="side-panel">
+        <div class="qr-card"><div><div class="eyebrow">SCAN TO REQUEST</div><h3>สแกนเพื่อจองเพลง</h3><p>เปิดกล้องมือถือแล้วสแกน QR Code</p></div><img id="qrImage" alt="QR Code สำหรับเข้าห้อง"><button id="copyJoin" class="text-button">คัดลอกลิงก์เข้าห้อง ↗</button></div>
+        <div class="queue-card"><div class="queue-head"><h3>คิวเพลง <span id="queueCount" class="count">0</span></h3><span class="queue-live">● LIVE</span></div><div id="queueList" class="queue-list"><div class="empty">ยังไม่มีเพลงในคิว<br>ส่งเพลงแรกมาได้เลย 🎤</div></div></div>
+      </aside>
+    </div>
+    <section id="mobileRequest" class="request-card hidden"><div class="eyebrow">ADD YOUR SONG</div><h3>ส่งเพลงเข้าคิว</h3><input id="songUrl" placeholder="วางลิงก์ YouTube ที่นี่"><input id="songTitle" placeholder="ชื่อเพลง (ไม่บังคับ)"><button id="addSong" class="primary">＋ เพิ่มเพลงเข้าคิว</button><p id="addStatus" class="status"></p></section>
+    <div id="managePanel" class="manage-panel hidden"><div class="manage-head"><h3>⚙ จัดการห้อง</h3><button id="closeManage" class="text-button">ปิด ✕</button></div><div class="manage-controls"><label>จำนวนเพลงสูงสุดต่อคน<select id="limitSelect"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><button id="intakeBtn" class="secondary">หยุดรับเพลงชั่วคราว</button><button id="clearQueue" class="danger">ล้างคิวเพลง</button></div><p class="muted">ใช้ปุ่ม ↑ ↓ ในรายการคิวเพื่อจัดลำดับเพลง</p></div>
+  </main>
+  <footer>Made for good times · Karaoke Party</footer>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/socket.io/socket.io.js"></script><script src="https://www.youtube.com/iframe_api"></script><script src="/app.js"></script>
+</body></html>
